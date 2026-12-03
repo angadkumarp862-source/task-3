@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Simple Header -->
+  <header class="header">
+    <div class="header-left">
+      <button type="button" id="menu-btn" class="menu-btn" aria-label="Toggle Menu">
+        &#9776;
+      </button>
+      <h1 class="logo">Student Dashboard</h1>
+    </div>
+
+    <button type="button" id="theme-toggle" class="theme-btn">
+      Dark Mode
+    </button>
+  </header>
+
+  <div class="container">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <nav aria-label="Dashboard Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#students" class="nav-link">Students</a></li>
+          <li><a href="#tasks" class="nav-link">Tasks</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Notification Box for Success and Error Messages -->
+      <div id="notification" class="notification hidden" role="alert"></div>
+
+      <!-- Home / Dashboard Statistics Section -->
+      <section id="home" class="section">
+        <h2 class="section-title">Dashboard Overview</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-label">Total Students</p>
+            <h3 id="total-students" class="stat-value">0</h3>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Total Courses</p>
+            <h3 id="total-courses" class="stat-value">0</h3>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Completed Tasks</p>
+            <h3 id="completed-tasks" class="stat-value">0</h3>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Pending Tasks</p>
+            <h3 id="pending-tasks" class="stat-value">0</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- Students Section -->
+      <section id="students" class="section">
+        <h2 class="section-title">Student Registration</h2>
+
+        <!-- Registration Form -->
+        <div class="card">
+          <form id="student-form" class="student-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" placeholder="Enter full name" />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter email address" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter 10-digit phone number" />
+              </div>
+
+              <div class="form-group">
+                <label for="course">Course</label>
+                <select id="course">
+                  <option value="">-- Select a Course --</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Python Programming">Python Programming</option>
+                  <option value="Java Development">Java Development</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Register Student</button>
+          </form>
+        </div>
+
+        <!-- Registered Students List & Search -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Registered Students</h3>
+            <div class="search-box">
+              <label for="student-search" class="sr-only">Search students by name</label>
+              <input
+                type="text"
+                id="student-search"
+                placeholder="Search students by name..."
+              />
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="students-table">
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Course</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="student-table-body">
+                <!-- Student rows added dynamically by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+          <p id="no-students-msg" class="empty-msg">No students registered yet.</p>
+        </div>
+      </section>
+
+      <!-- Tasks Section -->
+      <section id="tasks" class="section">
+        <h2 class="section-title">Task Management</h2>
+
+        <!-- Add Task Form -->
+        <div class="card">
+          <form id="task-form" class="task-form" novalidate>
+            <label for="task-input" class="sr-only">New Task Title</label>
+            <input
+              type="text"
+              id="task-input"
+              placeholder="Enter a new task (e.g., Complete HTML assignment)..."
+            />
+            <button type="submit" class="btn btn-primary">Add Task</button>
+          </form>
+        </div>
+
+        <!-- Task List & Search -->
+        <div class="card">
+          <div class="card-header">
+            <h3>My Tasks</h3>
+            <div class="search-box">
+              <label for="task-search" class="sr-only">Search tasks by title</label>
+              <input
+                type="text"
+                id="task-search"
+                placeholder="Search tasks by title..."
+              />
+            </div>
+          </div>
+
+          <ul id="task-list" class="task-list">
+            <!-- Task items added dynamically by JavaScript -->
+          </ul>
+          <p id="no-tasks-msg" class="empty-msg">No tasks added yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
